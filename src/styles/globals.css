@@ -1,120 +1,288 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Patrick Hand", cursive, sans-serif;
+}
 
-  --color-obsidian: #060709;
-  --color-graphite: #0c0e13;
-  --color-graphite-elevated: #12151c;
-  --color-emerald-accent: #10b981;
-  --color-gold-accent: #c9a86a;
+:root {
+  --paper: #f7f5f0;
+  --surface: #fbfaf7;
+  --surface-muted: #f1eee6;
+  --ink: #1f1d1a;
+  --muted: #6f6a62;
+  --faint: #9c9589;
+  --rule: #d9d4ca;
+  --accent: #2f4a7a;
+  --emerald: #15803d;
+  --emerald-soft: rgba(21, 128, 61, 0.1);
+  --gold: #9a6b1f;
+  --gold-soft: rgba(154, 107, 31, 0.1);
+  --stamp-red: #b4533c;
+  --header-bg: rgba(247, 245, 240, 0.86);
+  --card-shadow: 0 12px 30px -18px rgba(31, 29, 26, 0.22);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #141312;
+  --surface: #1b1a18;
+  --surface-muted: #22201d;
+  --ink: #ece7dd;
+  --muted: #a1998c;
+  --faint: #6f695f;
+  --rule: #34312c;
+  --accent: #9db4e0;
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.12);
+  --gold: #d4af37;
+  --gold-soft: rgba(212, 175, 55, 0.12);
+  --stamp-red: #d07a62;
+  --header-bg: rgba(20, 19, 18, 0.86);
+  --card-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
 }
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
   html {
-    background-color: #060709;
-    color: #f4f5f7;
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
-    background-color: #060709;
-    color: #f4f5f7;
+    background-color: var(--paper);
+    color: var(--ink);
     margin: 0;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Ensure anchor targets clear the fixed top navigation bar */
+  /* Match sticky 52px header height cleanly so anchor scroll lands with zero blank gap */
   section[id] {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 56px;
   }
 
   ::selection {
-    background-color: rgba(16, 185, 129, 0.24);
-    color: #ecfdf5;
-  }
-
-  /* Custom subtle dark scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #060709;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background-color: var(--emerald-soft);
+    color: var(--ink);
   }
 }
 
-/* Subtle architectural grid inspired by institutional terminals & Framer surfaces */
-.bg-institutional-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.bg-fine-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-/* Specular top hairline highlight common in refined dark UI */
-.surface-card {
-  position: relative;
-  background: linear-gradient(180deg, rgba(18, 21, 28, 0.85) 0%, rgba(11, 13, 18, 0.92) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition:
-    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.surface-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-  pointer-events: none;
-}
-
-.surface-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
-}
-
-/* Thin editorial divider */
-.section-divider {
-  height: 1px;
+/* Editorial 740px column with dashed side rails */
+.editorial-frame {
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.09) 18%,
-    rgba(255, 255, 255, 0.09) 82%,
-    transparent 100%
+  max-width: 760px;
+  margin-inline: auto;
+  border-inline: 1px dashed var(--rule);
+  background-color: var(--paper);
+  min-height: 100svh;
+}
+
+@media (max-width: 639px) {
+  .editorial-frame {
+    border-inline: none;
+  }
+}
+
+/* Signature 26px dotted band divider between sections */
+.band-divider {
+  height: 24px;
+  width: 100%;
+  border-block: 1px dashed var(--rule);
+  background-image: radial-gradient(var(--faint) 0.9px, transparent 0.9px);
+  background-size: 7px 7px;
+  opacity: 0.72;
+}
+
+/* Sticky frosted editorial header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 52px;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px dashed var(--rule);
+}
+
+/* Editorial link underline accent */
+.ink-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Floating hero glyph animation */
+@keyframes glyph-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.glyph-float {
+  animation: glyph-float 5s ease-in-out infinite;
+}
+
+/* Avatar bounce on speak */
+@keyframes talk-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.talk-bounce {
+  animation: talk-bounce 0.26s ease-in-out 2;
+}
+
+/* Speech bubble entrance */
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bubble-in {
+  animation: bubble-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Postcard open, stamp drop, and postmark animations */
+@keyframes postcard-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(12deg) scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(4deg) scale(1);
+  }
+}
+
+@keyframes postmark-in {
+  from {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.25);
+  }
+  to {
+    opacity: 0.82;
+    transform: rotate(-11deg) scale(1);
+  }
+}
+
+.animate-postcard-open {
+  animation: postcard-open 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stamp-in {
+  animation: stamp-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-postmark-in {
+  animation: postmark-in 0.32s ease-out 0.08s both;
+}
+
+/* Lined paper texture inside postcard */
+.postcard-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    var(--rule) 29px,
+    var(--rule) 30px
   );
+  line-height: 30px;
+}
+
+/* Desk interactive micro-animations */
+@keyframes hurt-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-1.5deg); }
+  50% { transform: translateX(4px) rotate(1.5deg); }
+  75% { transform: translateX(-2px); }
+}
+
+.animate-hurt {
+  animation: hurt-shake 0.32s ease-in-out;
+}
+
+@keyframes note-float {
+  0% { opacity: 0; transform: translateY(4px) scale(0.8); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-22px) translateX(6px) scale(1.08); }
+}
+
+.animate-note {
+  animation: note-float 1.4s ease-out infinite;
+}
+
+/* Card hover spotlight & screenshot shift */
+.cine-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  transition: background-color 0.25s ease;
+}
+
+.cine-card:hover {
+  background-color: var(--surface-muted);
+}
+
+.cine-preview {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cine-card:hover .cine-preview {
+  transform: translate(-4px, -4px) rotate(-1deg);
+}
+
+/* Manga characters blend cleanly on both paper and dark backgrounds */
+.manga-blend {
+  mix-blend-mode: multiply;
+}
+
+.dark .manga-blend {
+  filter: invert(1) contrast(1.06);
+  mix-blend-mode: screen;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .glyph-float,
+  .talk-bounce,
+  .bubble-in,
+  .animate-postcard-open,
+  .animate-stamp-in,
+  .animate-postmark-in,
+  .animate-hurt,
+  .animate-note {
+    animation: none !important;
   }
 }

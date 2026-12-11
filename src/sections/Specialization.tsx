@@ -1,16 +1,15 @@
 import { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   Activity,
   ArrowLeftRight,
   CandlestickChart,
   Clock,
   Coins,
-  Layers,
   Monitor,
-  Zap,
+  ShieldCheck,
+  Users,
 } from 'lucide-react'
-import { AnimatedSection } from '../components/AnimatedSection'
+import { MarketCardVisual } from '../components/MarketStructureGraphic'
 import { SectionHeading } from '../components/SectionHeading'
 import { PORTFOLIO_DATA } from '../data/portfolio'
 
@@ -20,152 +19,164 @@ const marketIcons = {
   Futures: CandlestickChart,
 } as const
 
-export function Specialization() {
+export function Specialization({
+  onInteractSound,
+}: {
+  onInteractSound: () => void
+}) {
   const { specialization } = PORTFOLIO_DATA
   const [selectedTimeframe, setSelectedTimeframe] = useState(
     specialization.timeframes[1]!.code
   )
-  const prefersReducedMotion = useReducedMotion()
 
   const activeTf =
     specialization.timeframes.find((tf) => tf.code === selectedTimeframe) ??
     specialization.timeframes[0]!
 
   return (
-    <section
-      id="specialization"
-      className="relative pt-10 pb-24 sm:pt-12 sm:pb-28"
-    >
-      <div
-        className="section-divider pointer-events-none absolute top-0 right-0 left-0"
-        aria-hidden="true"
+    <section id="specialization" className="px-4 py-8 sm:px-7 sm:py-10">
+      <SectionHeading
+        index={specialization.sectionIndex}
+        eyebrow={specialization.eyebrow}
+        title={specialization.title}
+        subtitle={specialization.subtitle}
       />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <SectionHeading
-          index={specialization.sectionIndex}
-          eyebrow={specialization.eyebrow}
-          title={specialization.title}
-          subtitle={specialization.subtitle}
-        />
+      {/* Skills Pill Cloud (Trading Frameworks + Unique PDF Web3/Ops Skills) */}
+      <div>
+        <p className="mb-2.5 font-mono text-[11px] tracking-[0.08em] text-[var(--muted)] uppercase">
+          technical specialization &amp; core skills
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {specialization.technicalSkills.map((skill) => (
+            <span
+              key={skill.name}
+              title={skill.detail}
+              className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--rule)] bg-[var(--surface)] px-2.5 py-1 text-[12.5px] text-[var(--ink)] transition-transform duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)]/40"
+            >
+              <Activity className="h-3.5 w-3.5 text-[var(--emerald)]" />
+              <span className="font-medium">{skill.name}</span>
+              <span className="font-mono text-[10px] text-[var(--faint)]">
+                {skill.code}
+              </span>
+            </span>
+          ))}
 
-        {/* Tier 1: Primary Markets */}
-        <div className="mt-12">
-          <p className="mb-4 font-mono text-[11px] tracking-[0.14em] text-zinc-500 uppercase">
-            01 // Primary Markets
-          </p>
-          <div className="grid gap-5 md:grid-cols-3">
-            {specialization.primaryMarkets.map((market, index) => {
-              const Icon =
-                marketIcons[market.name as keyof typeof marketIcons] ??
-                CandlestickChart
-              const isGold = market.accent === 'gold'
-              const isEmerald = market.accent === 'emerald'
+          {specialization.ecosystemSkills.map((skill) => (
+            <span
+              key={skill}
+              className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--rule)] bg-[var(--surface)] px-2.5 py-1 text-[12.5px] text-[var(--ink)] transition-transform duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)]/40"
+            >
+              <Users className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>{skill}</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
-              return (
-                <AnimatedSection
-                  key={market.name}
-                  delay={index * 0.06}
-                  className="h-full"
-                >
-                  <div className="surface-card group flex h-full flex-col justify-between rounded-2xl p-6 hover:-translate-y-0.5">
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <div
-                          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
-                            isGold
-                              ? 'border-[#C9A86A]/30 bg-[#C9A86A]/10 text-[#E6CFA0]'
-                              : isEmerald
-                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                                : 'border-white/12 bg-white/[0.04] text-zinc-200'
-                          }`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-zinc-400">
-                          {market.ticker}
-                        </span>
-                      </div>
+      {/* 2x2 Dashed Cine-Grid (Markets + MT5/Style/Timeframes) */}
+      <div className="mt-8">
+        <p className="mb-3 font-mono text-[11px] tracking-[0.08em] text-[var(--muted)] uppercase">
+          primary markets &amp; execution setup
+        </p>
 
-                      <p className="mt-5 font-mono text-[10px] tracking-[0.14em] text-zinc-500 uppercase">
-                        {market.category}
-                      </p>
-                      <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-[#F4F5F7]">
-                        {market.name}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                        {market.description}
-                      </p>
-                    </div>
+        <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-dashed border-[var(--rule)] sm:grid-cols-2">
+          {specialization.primaryMarkets.map((market, index) => {
+            const Icon =
+              marketIcons[market.name as keyof typeof marketIcons] ??
+              CandlestickChart
+            const isGold = market.accent === 'gold'
+            const isEmerald = market.accent === 'emerald'
 
-                    <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4">
-                      <span className="font-mono text-[10px] tracking-[0.1em] text-zinc-500 uppercase">
-                        Active Focus
+            return (
+              <div
+                key={market.name}
+                className={`cine-card flex flex-col justify-between p-5 ${
+                  index < 2
+                    ? 'border-b border-dashed border-[var(--rule)]'
+                    : 'border-b border-dashed border-[var(--rule)] sm:border-b-0'
+                } ${
+                  index % 2 === 0
+                    ? 'sm:border-r sm:border-dashed sm:border-[var(--rule)]'
+                    : ''
+                }`}
+              >
+                <div>
+                  {/* Angled dark structural preview box */}
+                  <div
+                    className={`relative mb-4 h-[132px] overflow-hidden rounded-lg border border-black/15 p-3 ${
+                      isGold
+                        ? 'bg-gradient-to-br from-[#231d12] via-[#171410] to-[#0b1220]'
+                        : isEmerald
+                          ? 'bg-gradient-to-br from-[#10241b] via-[#0e1514] to-[#0b1220]'
+                          : 'bg-gradient-to-br from-[#141c2c] via-[#11151f] to-[#0b1220]'
+                    }`}
+                  >
+                    {market.ribbon && (
+                      <span className="absolute top-3 -right-7 z-10 rotate-45 bg-[#fcd34d] px-8 py-0.5 font-mono text-[9.5px] font-semibold tracking-[0.06em] text-[#1f1d1a] uppercase shadow-sm">
+                        {market.ribbon}
                       </span>
-                      <span
-                        className={`h-1.5 w-8 rounded-full transition-all duration-300 group-hover:w-12 ${
-                          isGold
-                            ? 'bg-[#C9A86A]/70'
-                            : isEmerald
-                              ? 'bg-emerald-400/80'
-                              : 'bg-zinc-400/60'
-                        }`}
-                      />
+                    )}
+                    <div className="cine-preview h-full w-full rounded-md border border-white/10 bg-black/35 p-1.5">
+                      <MarketCardVisual accent={market.accent} />
                     </div>
                   </div>
-                </AnimatedSection>
-              )
-            })}
-          </div>
-        </div>
 
-        {/* Tier 2: Trading Style, Preferred Timeframes & Platform */}
-        <div className="mt-8 grid gap-5 lg:grid-cols-12">
-          {/* Trading Style */}
-          <AnimatedSection delay={0.05} className="lg:col-span-4">
-            <div className="surface-card flex h-full flex-col justify-between rounded-2xl p-6">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-500 uppercase">
-                    02 // Trading Style
-                  </span>
-                  <Zap className="h-4 w-4 text-emerald-400" />
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="flex items-center gap-2 text-[17px] font-semibold text-[var(--ink)]">
+                      <Icon className="h-4 w-4 text-[var(--muted)]" />
+                      <span>{market.name}</span>
+                    </h3>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--muted)]">
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          isGold ? 'bg-[#d4af37]' : 'bg-[#22c55e]'
+                        }`}
+                      />
+                      <span>{market.ticker}</span>
+                    </span>
+                  </div>
+
+                  <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]">
+                    {market.category}
+                  </p>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--ink)]/85">
+                    {market.description}
+                  </p>
                 </div>
 
-                <div className="mt-5 space-y-4">
+                <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
                   {specialization.tradingStyles.map((style) => (
-                    <div
+                    <span
                       key={style.name}
-                      className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4"
+                      className="rounded border border-[var(--rule)] bg-[var(--paper)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--muted)]"
                     >
-                      <h3 className="font-display text-base font-semibold text-[#F4F5F7]">
-                        {style.name}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                        {style.detail}
-                      </p>
-                    </div>
+                      {style.name}
+                    </span>
                   ))}
                 </div>
               </div>
-            </div>
-          </AnimatedSection>
+            )
+          })}
 
-          {/* Interactive Preferred Timeframes */}
-          <AnimatedSection delay={0.1} className="lg:col-span-5">
-            <div className="surface-card flex h-full flex-col justify-between rounded-2xl p-6">
-              <div>
+          {/* 4th Cell: MetaTrader 5 (MT5) + Style + Interactive Timeframes */}
+          <div className="cine-card flex flex-col justify-between p-5">
+            <div>
+              <div className="mb-4 rounded-lg border border-[var(--rule)] bg-[var(--paper)] p-3.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-500 uppercase">
-                    03 // Preferred Timeframes
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.08em] text-[var(--muted)] uppercase">
+                    <Clock className="h-3.5 w-3.5 text-[var(--gold)]" />
+                    <span>preferred timeframes</span>
                   </span>
-                  <Clock className="h-4 w-4 text-[#C9A86A]" />
+                  <span className="font-mono text-[10px] text-[var(--faint)]">
+                    click to inspect
+                  </span>
                 </div>
 
                 <div
                   role="tablist"
                   aria-label="Preferred trading timeframes"
-                  className="mt-5 grid grid-cols-3 gap-2"
+                  className="mt-2.5 grid grid-cols-3 gap-1.5"
                 >
                   {specialization.timeframes.map((tf) => {
                     const isSelected = tf.code === selectedTimeframe
@@ -175,17 +186,18 @@ export function Specialization() {
                         type="button"
                         role="tab"
                         aria-selected={isSelected}
-                        onClick={() => setSelectedTimeframe(tf.code)}
-                        className={`relative rounded-xl border px-3 py-3 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 ${
+                        onClick={() => {
+                          onInteractSound()
+                          setSelectedTimeframe(tf.code)
+                        }}
+                        className={`cursor-pointer rounded-md border px-2 py-1.5 text-left font-mono transition-colors ${
                           isSelected
-                            ? 'border-emerald-500/40 bg-emerald-500/[0.09] text-white'
-                            : 'border-white/[0.07] bg-white/[0.02] text-zinc-400 hover:border-white/[0.15] hover:text-zinc-200'
+                            ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]'
+                            : 'border-[var(--rule)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)]'
                         }`}
                       >
-                        <div className="font-mono text-lg font-semibold tracking-tight">
-                          {tf.code}
-                        </div>
-                        <div className="mt-0.5 text-[11px] text-zinc-400">
+                        <div className="text-xs font-semibold">{tf.code}</div>
+                        <div className="text-[9.5px] opacity-80">
                           {tf.label.split(' ')[0]}
                         </div>
                       </button>
@@ -193,99 +205,48 @@ export function Specialization() {
                   })}
                 </div>
 
-                <div className="mt-4 min-h-[104px] rounded-xl border border-white/[0.07] bg-[#080A0E]/90 p-4">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeTf.code}
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 6 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-medium text-emerald-400">
-                          {activeTf.code} — {activeTf.role}
-                        </span>
-                        <span className="font-mono text-[10px] text-zinc-500 uppercase">
-                          Lower TF
-                        </span>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
-                        {activeTf.focus}
-                      </p>
-                    </motion.div>
-                  </AnimatePresence>
+                <div className="mt-2.5 border-t border-dashed border-[var(--rule)] pt-2">
+                  <p className="font-mono text-[11px] font-medium text-[var(--emerald)]">
+                    {activeTf.code} — {activeTf.role}
+                  </p>
+                  <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">
+                    {activeTf.focus}
+                  </p>
                 </div>
               </div>
-            </div>
-          </AnimatedSection>
 
-          {/* Trading Platform */}
-          <AnimatedSection delay={0.15} className="lg:col-span-3">
-            <div className="surface-card flex h-full flex-col justify-between rounded-2xl p-6">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-500 uppercase">
-                    04 // Platform
-                  </span>
-                  <Monitor className="h-4 w-4 text-zinc-300" />
-                </div>
-
-                <div className="mt-6 flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 font-mono text-sm font-bold text-emerald-300">
-                  MT5
-                </div>
-
-                <h3 className="mt-4 font-display text-lg font-semibold text-[#F4F5F7]">
-                  {specialization.platform.name}
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="flex items-center gap-2 text-[17px] font-semibold text-[var(--ink)]">
+                  <Monitor className="h-4 w-4 text-[var(--muted)]" />
+                  <span>{specialization.platform.name}</span>
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                  {specialization.platform.description}
-                </p>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--emerald)]">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span>MT5</span>
+                </span>
               </div>
 
-              <div className="mt-6 border-t border-white/[0.06] pt-4 font-mono text-[10px] tracking-[0.12em] text-zinc-500 uppercase">
-                Charting &amp; Execution
-              </div>
+              <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]">
+                Scalping · Intraday Trading
+              </p>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--ink)]/85">
+                {specialization.platform.description}
+              </p>
             </div>
-          </AnimatedSection>
+
+            <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
+              {specialization.tradingStyles.map((style) => (
+                <span
+                  key={style.name}
+                  title={style.detail}
+                  className="rounded border border-[var(--rule)] bg-[var(--paper)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--ink)]"
+                >
+                  {style.name}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
-
-        {/* Tier 3: Technical Specialization Grid */}
-        <AnimatedSection delay={0.12} className="mt-10">
-          <div className="mb-4 flex items-center justify-between">
-            <p className="font-mono text-[11px] tracking-[0.14em] text-zinc-500 uppercase">
-              05 // Technical Specialization
-            </p>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
-              <Layers className="h-3.5 w-3.5 text-emerald-400" />
-              <span>8 Core Frameworks</span>
-            </span>
-          </div>
-
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {specialization.technicalSkills.map((skill) => (
-              <div
-                key={skill.name}
-                className="surface-card group rounded-xl p-4 hover:border-emerald-500/30"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.08em] text-emerald-400">
-                    {skill.code}
-                  </span>
-                  <Activity className="h-3.5 w-3.5 text-zinc-600 transition-colors group-hover:text-emerald-400/80" />
-                </div>
-                <h3 className="mt-3 font-display text-sm font-semibold text-[#F4F5F7]">
-                  {skill.name}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                  {skill.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </AnimatedSection>
       </div>
     </section>
   )

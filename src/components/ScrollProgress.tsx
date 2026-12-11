@@ -4,7 +4,7 @@ export function ScrollProgress() {
   const prefersReducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
+    stiffness: 240,
     damping: 32,
     restDelta: 0.001,
   })
@@ -18,7 +18,7 @@ export function ScrollProgress() {
     >
       <motion.div
         style={{ scaleX }}
-        className="h-full origin-left bg-gradient-to-r from-emerald-400 via-emerald-500 to-[#C9A86A]"
+        className="h-full origin-left bg-gradient-to-r from-[var(--emerald)] via-[var(--accent)] to-[var(--gold)]"
       />
     </div>
   )

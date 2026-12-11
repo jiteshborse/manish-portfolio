@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 
-const NAV_OFFSET = 76
-const ACTIVATION_LINE = 150
+// Sticky header is 52px tall; 56px offset lands section content right below header
+const NAV_OFFSET = 56
+const ACTIVATION_LINE = 120
 
 let lenisInstance: Lenis | null = null
 
@@ -11,10 +12,9 @@ export function scrollToSection(id: string) {
   if (!target) return
 
   if (lenisInstance) {
-    // Lenis automatically subtracts CSS `scroll-margin-top` (76px) on Element targets.
     lenisInstance.scrollTo(id === 'hero' ? 0 : target, {
       offset: 0,
-      duration: 0.9,
+      duration: 0.85,
     })
   } else {
     const prefersReducedMotion = window.matchMedia(
@@ -43,7 +43,7 @@ export function useLenisScroll() {
     if (prefersReducedMotion) return
 
     const lenis = new Lenis({
-      duration: 1.0,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4,
@@ -59,7 +59,6 @@ export function useLenisScroll() {
 
     rafId = requestAnimationFrame(raf)
 
-    // Handle any in-page anchor click not already handled by Navbar
     function handleAnchorClick(event: MouseEvent) {
       if (event.defaultPrevented) return
       const targetEl = event.target as HTMLElement | null
@@ -99,7 +98,7 @@ export function useActiveSection(sectionIds: readonly string[]) {
     setActiveId(id)
     lockedTargetRef.current = {
       id,
-      until: performance.now() + 950,
+      until: performance.now() + 900,
     }
   }, [])
 
